@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --crimson: #b51232;
+    --crimson-deep: #7d0a21;
+    --sun-yellow: #f7c927;
+    --cream: #f5ebd8;
+    --espresso: #3a170a;
+    --sienna: #6e2f12;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.font-anton {
+  font-family: 'Anton', Impact, sans-serif;
+  letter-spacing: 0.015em;
+}
+
+.font-wide {
+  font-family: 'Archivo Black', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-script {
+  font-family: 'Caveat', cursive;
+}
+
+/* Cream linen texture */
+.linen-bg {
+  background-color: #eadcc4;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(120, 90, 55, 0.06) 0px,
+      rgba(120, 90, 55, 0.06) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(120, 90, 55, 0.06) 0px,
+      rgba(120, 90, 55, 0.06) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+/* Marquee animations */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 34s linear infinite;
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 45s linear infinite;
+}
+
+.pause-on-hover:hover .animate-marquee-slow,
+.marquee-paused {
+  animation-play-state: paused !important;
+}
+
+/* Dish drop bounce */
+@keyframes dish-drop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.35) translateY(-22px);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.95) translateY(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) translateY(0);
+  }
+}
+
+.animate-dish-drop {
+  animation: dish-drop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Flying ingredient pop */
+@keyframes ingredient-fly {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.3) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(var(--tx), var(--ty)) scale(1) rotate(var(--rot));
+  }
+}
+
+.animate-ingredient {
+  animation: ingredient-fly 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Serrated ticket bottom */
+.ticket-scallop {
+  background-image: radial-gradient(circle at 8px 100%, transparent 6px, #fbf6ed 6.5px);
+  background-size: 16px 12px;
+  background-repeat: repeat-x;
+}
+
+/* Sunburst rays for offers */
+.offer-sunburst {
+  background-image: repeating-conic-gradient(
+    from 0deg at 68% 50%,
+    rgba(255, 255, 255, 0.045) 0deg 10deg,
+    transparent 10deg 20deg
+  );
+}
+
+/* Outlined display text for Fire & Steam */
+.text-outline-crimson {
+  -webkit-text-stroke: 2px rgba(181, 18, 50, 0.45);
+  color: transparent;
+}
+
+/* 3D Menu Book helpers */
+.book-perspective {
+  perspective: 2200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Hide scrollbars cleanly where needed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
