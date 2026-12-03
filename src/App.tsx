@@ -10,6 +10,7 @@ import { MenuBook } from './components/MenuBook';
 import { FireAndSteam } from './components/FireAndSteam';
 import { EveryNightMood } from './components/EveryNightMood';
 import { BookingSection } from './components/BookingSection';
+import { ScrollReveal } from './components/ScrollReveal';
 import { Dish, SEAT_ZONES } from './data/restaurantData';
 import { X } from 'lucide-react';
 
@@ -52,26 +53,40 @@ export function App() {
 
       <main>
         <HeroTable onAddToTable={handleAddDish} />
-        <SetYourTable
-          order={order}
-          onAdd={handleAddDish}
-          onRemove={handleRemoveDish}
-          onClear={handleClearTable}
-          onOrderWithBooking={scrollToBooking}
-        />
+        <ScrollReveal>
+          <SetYourTable
+            order={order}
+            onAdd={handleAddDish}
+            onRemove={handleRemoveDish}
+            onClear={handleClearTable}
+            onOrderWithBooking={scrollToBooking}
+          />
+        </ScrollReveal>
         <KitchenCombos />
-        <DiningStrips />
+        <ScrollReveal>
+          <DiningStrips />
+        </ScrollReveal>
         <CocktailReel />
-        <OfferSlider />
-        <MenuBook />
-        <FireAndSteam onOpen3D={() => setShow3DModal(true)} />
-        <EveryNightMood />
-        <BookingSection
-          order={order}
-          onOpen3D={() => setShow3DModal(true)}
-          selectedZoneId={selectedZoneId}
-          onSelectZone={setSelectedZoneId}
-        />
+        <ScrollReveal>
+          <OfferSlider />
+        </ScrollReveal>
+        <ScrollReveal>
+          <MenuBook />
+        </ScrollReveal>
+        <ScrollReveal>
+          <FireAndSteam onOpen3D={() => setShow3DModal(true)} />
+        </ScrollReveal>
+        <ScrollReveal>
+          <EveryNightMood />
+        </ScrollReveal>
+        <ScrollReveal>
+          <BookingSection
+            order={order}
+            onOpen3D={() => setShow3DModal(true)}
+            selectedZoneId={selectedZoneId}
+            onSelectZone={setSelectedZoneId}
+          />
+        </ScrollReveal>
       </main>
 
       {/* Interactive 3D Venue Seat Picker Modal */}

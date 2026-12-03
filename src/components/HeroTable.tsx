@@ -9,6 +9,7 @@ interface HeroTableProps {
 export const HeroTable: React.FC<HeroTableProps> = ({ onAddToTable }) => {
   const [currentIndex, setCurrentIndex] = useState(2); // Start on Kung Pao Prawns (03 / 08)
   const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
   const [detailDish, setDetailDish] = useState<Dish | null>(null);
   const dragStartRef = useRef<{ x: number; dragging: boolean }>({ x: 0, dragging: false });
 
@@ -33,20 +34,23 @@ export const HeroTable: React.FC<HeroTableProps> = ({ onAddToTable }) => {
     setDragOffset(0);
   };
 
-  const handlePointerDown = (e: React.PointerEvent) => {
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
     dragStartRef.current = { x: e.clientX, dragging: true };
+    setIsDragging(true);
   };
 
-  const handlePointerMove = (e: React.PointerEvent) => {
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!dragStartRef.current.dragging) return;
     const dx = e.clientX - dragStartRef.current.x;
-    setDragOffset(dx * 0.22);
+    setDragOffset(dx * 0.24);
   };
 
   const handlePointerUp = () => {
     if (!dragStartRef.current.dragging) return;
     dragStartRef.current.dragging = false;
-    if (Math.abs(dragOffset) > 12) {
+    setIsDragging(false);
+    if (Math.abs(dragOffset) > 10) {
       const steps = Math.round(-dragOffset / stepDeg);
       if (steps !== 0) {
         goTo(currentIndex + steps);
@@ -74,45 +78,47 @@ export const HeroTable: React.FC<HeroTableProps> = ({ onAddToTable }) => {
             <span>{BRAND.name} · {BRAND.tagline}</span>
           </div>
 
-          <div className="flex items-center gap-3 text-xs font-bold tracking-[0.2em] text-[#f7c927]/90 mb-2">
-            <span>{String(currentIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>
-            <span className="w-8 h-px bg-white/30" />
-            <span className="uppercase">{activeDish.category}</span>
-          </div>
-
-          <h1 className="font-anton uppercase leading-[0.94] text-5xl sm:text-6xl xl:text-[74px] tracking-tight mb-4">
-            <span className="block text-white">{activeDish.titleTop}</span>
-            <span className="block text-[#f7c927]">{activeDish.titleBottom}</span>
-          </h1>
-
-          <p className="text-sm sm:text-base text-white/80 max-w-md leading-relaxed mb-6">
-            {activeDish.description}
-          </p>
-
-          {/* Price + View the Dish */}
-          <div className="flex flex-wrap items-center gap-4 mb-7">
-            <div className="flex items-center gap-2">
-              <span
-                className={`w-4 h-4 rounded-sm border flex items-center justify-center ${
-                  activeDish.veg ? 'border-emerald-400' : 'border-rose-400'
-                }`}
-              >
-                <span
-                  className={`w-2 h-2 rounded-full ${
-                    activeDish.veg ? 'bg-emerald-400' : 'bg-rose-500'
-                  }`}
-                />
-              </span>
-              <span className="font-anton text-3xl sm:text-4xl text-white">₹{activeDish.price}</span>
+          <div key={activeDish.id} className="animate-hero-text">
+            <div className="flex items-center gap-3 text-xs font-bold tracking-[0.2em] text-[#f7c927]/90 mb-2">
+              <span>{String(currentIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>
+              <span className="w-8 h-px bg-white/30" />
+              <span className="uppercase">{activeDish.category}</span>
             </div>
 
-            <button
-              onClick={() => setDetailDish(activeDish)}
-              className="px-5 py-2.5 rounded-full bg-white hover:bg-[#f7c927] text-[#3a170a] text-xs font-extrabold tracking-[0.14em] uppercase flex items-center gap-2 shadow-lg transition cursor-pointer"
-            >
-              <span>VIEW THE DISH</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+            <h1 className="font-anton uppercase leading-[0.94] text-5xl sm:text-6xl xl:text-[74px] tracking-tight mb-4">
+              <span className="block text-white">{activeDish.titleTop}</span>
+              <span className="block text-[#f7c927]">{activeDish.titleBottom}</span>
+            </h1>
+
+            <p className="text-sm sm:text-base text-white/80 max-w-md leading-relaxed mb-6">
+              {activeDish.description}
+            </p>
+
+            {/* Price + View the Dish */}
+            <div className="flex flex-wrap items-center gap-4 mb-7">
+              <div className="flex items-center gap-2">
+                <span
+                  className={`w-4 h-4 rounded-sm border flex items-center justify-center ${
+                    activeDish.veg ? 'border-emerald-400' : 'border-rose-400'
+                  }`}
+                >
+                  <span
+                    className={`w-2 h-2 rounded-full ${
+                      activeDish.veg ? 'bg-emerald-400' : 'bg-rose-500'
+                    }`}
+                  />
+                </span>
+                <span className="font-anton text-3xl sm:text-4xl text-white">₹{activeDish.price}</span>
+              </div>
+
+              <button
+                onClick={() => setDetailDish(activeDish)}
+                className="px-5 py-2.5 rounded-full bg-white hover:bg-[#f7c927] text-[#3a170a] text-xs font-extrabold tracking-[0.14em] uppercase flex items-center gap-2 shadow-lg transition cursor-pointer"
+              >
+                <span>VIEW THE DISH</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
 
           {/* Arrows & Progress Dashes */}
@@ -180,8 +186,13 @@ export const HeroTable: React.FC<HeroTableProps> = ({ onAddToTable }) => {
 
             {/* Rotating Ring */}
             <div
-              className="absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-              style={{ transform: `rotate(${tableRotation}deg)` }}
+              className="absolute inset-0 will-change-transform"
+              style={{
+                transform: `rotate(${tableRotation}deg)`,
+                transition: isDragging
+                  ? 'none'
+                  : 'transform 900ms cubic-bezier(0.16, 1, 0.3, 1)',
+              }}
             >
               {SIGNATURE_DISHES.map((dish, idx) => {
                 // Place index 0 at left-front (-150deg) so active dish sits prominently on the left-center of the table
@@ -197,10 +208,12 @@ export const HeroTable: React.FC<HeroTableProps> = ({ onAddToTable }) => {
                   >
                     <button
                       onClick={() => (isActive ? setDetailDish(dish) : goTo(idx))}
-                      className="relative -translate-x-1/2 -translate-y-1/2 group cursor-pointer focus:outline-none"
+                      className="relative -translate-x-1/2 -translate-y-1/2 group cursor-pointer focus:outline-none will-change-transform"
                       style={{
                         transform: `translate(-50%, -50%) rotate(${-baseAngle - tableRotation}deg)`,
-                        transition: 'transform 700ms cubic-bezier(0.22,1,0.36,1)',
+                        transition: isDragging
+                          ? 'none'
+                          : 'transform 900ms cubic-bezier(0.16, 1, 0.3, 1)',
                       }}
                       aria-label={dish.name}
                     >

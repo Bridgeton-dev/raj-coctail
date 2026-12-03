@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, Star } from 'lucide-react';
 import { COMBO_DEALS } from '../data/restaurantData';
+import { ScrollReveal } from './ScrollReveal';
 
 export const KitchenCombos: React.FC = () => {
   const scrollToMenu = () => {
@@ -53,13 +54,11 @@ export const KitchenCombos: React.FC = () => {
       {/* Overlapping Combo Cards */}
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-8 -mt-16 sm:-mt-20">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {COMBO_DEALS.map((combo) => {
+          {COMBO_DEALS.map((combo, idx) => {
             const saving = combo.oldPrice - combo.price;
             return (
-              <div
-                key={combo.id}
-                className="rounded-2xl bg-white overflow-hidden shadow-[0_14px_38px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition duration-300 flex flex-col"
-              >
+              <ScrollReveal key={combo.id} delay={idx * 90} className="h-full">
+                <div className="h-full rounded-2xl bg-white overflow-hidden shadow-[0_14px_38px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition duration-300 flex flex-col">
                 <div className="relative h-52 overflow-hidden">
                   <img
                     src={combo.image}
@@ -102,7 +101,8 @@ export const KitchenCombos: React.FC = () => {
                     </span>
                   </div>
                 </div>
-              </div>
+                </div>
+              </ScrollReveal>
             );
           })}
         </div>
